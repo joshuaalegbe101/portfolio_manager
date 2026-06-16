@@ -1,0 +1,15 @@
+{
+    "cash": 15000,
+    "holdings": {
+      "AAPL": 50,
+      "MSFT": 20,
+      "GOOGL": 10
+    },
+    "target_allocation": {
+      "AAPL": 0.30,
+      "MSFT": 0.30,
+      "GOOGL": 0.20,
+      "TSLA": 0.20
+    },
+    "open_orders": []
+  }
