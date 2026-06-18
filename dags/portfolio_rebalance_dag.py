@@ -24,8 +24,9 @@ def _agent():
     return PortfolioAgent(STATE_PATH)
 
 
+# ---------------------------------------------------------------------------
 # Failure handling: alert callback for the market-data task
-
+# ---------------------------------------------------------------------------
 def alert_on_market_data_failure(context):
     """on_failure_callback: fires after retries are exhausted.
     Mock alert — in production this would post to Slack/PagerDuty/email."""
@@ -37,7 +38,9 @@ def alert_on_market_data_failure(context):
     )
 
 
+# ---------------------------------------------------------------------------
 # Task callables
+# ---------------------------------------------------------------------------
 def task_load_portfolio(**context):
     return _agent().step_load_portfolio()
 
@@ -120,7 +123,7 @@ def task_validate_market_session(**context):
 
 def branch_on_open_orders(**context):
     """Dependency rule: rebalancing/order submission cannot run while
-    orders are open. Branches the DAG."""
+    orders are open. Branches the DAG accordingly."""
     ti = context["ti"]
     open_orders = ti.xcom_pull(task_ids="check_open_orders")["open_orders"]
     return "skip_submission_open_orders" if open_orders else "submit_orders"
@@ -160,7 +163,9 @@ def task_produce_action_plan(**context):
     return plan
 
 
+# ---------------------------------------------------------------------------
 # DAG definition
+# ---------------------------------------------------------------------------
 default_args = {
     "owner": "portfolio-manager",
     "retries": 0,
