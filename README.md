@@ -101,7 +101,6 @@ The agent produces a JSON action plan with:
 ### Running the orchestrator
 
 ```bash
-pip install -r requirements.txt
 export AIRFLOW_HOME=~/airflow
 airflow standalone          # one-time dev setup; prints an admin password
 ln -s "$(pwd)/dags/portfolio_rebalance_dag.py" "$AIRFLOW_HOME/dags/"
@@ -109,10 +108,6 @@ ln -s "$(pwd)/dags/portfolio_rebalance_dag.py" "$AIRFLOW_HOME/dags/"
 # "portfolio_rebalance_dag", or run a single task locally with:
 airflow tasks test portfolio_rebalance_dag load_portfolio_state 2026-06-16
 ```
-
-The agent's own standalone mode (`python portfolio_manager_agent.py`)
-remains the fastest way to sanity-check planning logic without spinning up
-Airflow.
 
 ### The Core Team
 
