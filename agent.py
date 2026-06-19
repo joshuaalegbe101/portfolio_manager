@@ -154,8 +154,7 @@ class PortfolioAgent:
 
     def step_evaluate_risk(self, rebalance_candidates):
         """Rule-based risk evaluation. Flags any candidate whose drift exceeds
-        the configured threshold as a risk breach (this is the dedicated
-        risk-threshold step from the Part 1 design)."""
+        the configured threshold as a risk breach"""
         threshold = self.config.get("rebalance_threshold", 0.05)
         risk_flags = [
             {**c, "risk_breach": abs(c["drift"]) > threshold}

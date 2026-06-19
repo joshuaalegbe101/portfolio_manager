@@ -24,9 +24,7 @@ def _agent():
     return PortfolioAgent(STATE_PATH)
 
 
-# ---------------------------------------------------------------------------
 # Failure handling: alert callback for the market-data task
-# ---------------------------------------------------------------------------
 def alert_on_market_data_failure(context):
     """on_failure_callback: fires after retries are exhausted.
     Mock alert — in production this would post to Slack/PagerDuty/email."""
@@ -38,9 +36,7 @@ def alert_on_market_data_failure(context):
     )
 
 
-# ---------------------------------------------------------------------------
 # Task callables
-# ---------------------------------------------------------------------------
 def task_load_portfolio(**context):
     return _agent().step_load_portfolio()
 
@@ -51,8 +47,7 @@ def task_check_open_orders(**context):
 
 def task_fetch_market_data(**context):
     """Primary market-data fetch. Raises on failure -> Airflow retries this
-    task (see `retries`/`retry_delay` below) before falling through to the
-    fallback task."""
+    task"""
     ti = context["ti"]
     portfolio = ti.xcom_pull(task_ids="load_portfolio_state")["portfolio"]
     result = _agent().step_fetch_market_data(portfolio)
@@ -67,7 +62,7 @@ def task_fetch_market_data(**context):
 def task_fetch_market_data_fallback(**context):
     """Failure scenario: runs only if the primary fetch exhausted all
     retries. Uses the last cached prices so the pipeline can still produce
-    a (conservative) action plan instead of halting entirely."""
+    an action plan instead of halting entirely."""
     if CACHE_PATH.exists():
         with open(CACHE_PATH, "r") as f:
             prices = json.load(f)
@@ -163,9 +158,7 @@ def task_produce_action_plan(**context):
     return plan
 
 
-# ---------------------------------------------------------------------------
 # DAG definition
-# ---------------------------------------------------------------------------
 default_args = {
     "owner": "portfolio-manager",
     "retries": 0,
